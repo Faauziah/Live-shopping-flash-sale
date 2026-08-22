@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Radiate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .cart-title {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-surface);
+            border: none;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--spacing-xl);
+        }
+
+        .cart-items {
+            background: var(--color-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            background: var(--color-surface);
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-brand {
+            font-size: 12px;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .item-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            margin: var(--spacing-xs) 0;
+        }
+
+        .item-price {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-sm) 0;
+        }
+
+        .current-price {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--color-primary);
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: var(--color-text-light);
+            text-decoration: line-through;
+        }
+
+        .discount-badge-small {
+            background: var(--color-danger);
+            color: var(--color-secondary);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-sm);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .qty-btn-small {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #E0E0E0;
+            background: var(--color-secondary);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .qty-btn-small:hover {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border-color: var(--color-primary);
+        }
+
+        .qty-display {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .remove-btn {
+            color: var(--color-danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .remove-btn:hover {
+            opacity: 0.7;
+        }
+
+        .cart-summary {
+            background: var(--color-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            height: fit-content;
+            position: sticky;
+            top: var(--spacing-lg);
+        }
+
+        .summary-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-light);
+        }
+
+        .summary-row.total {
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 2px solid #E0E0E0;
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--color-primary);
+        }
+
+        .savings-badge {
+            background: var(--color-success);
+            color: var(--color-secondary);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin: var(--spacing-md) 0;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: var(--spacing-md);
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-xxl);
+        }
+
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .empty-cart-title {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .empty-cart-text {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .shop-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border: none;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .shop-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-btn" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="logo">-Radiate-</div>
+            <div class="nav-actions">
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-btn" id="userBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">User</span>
+                    </button>
+                </div>
+                <a href="login.html" class="login-btn" id="loginBtn" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Masuk
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1 class="cart-title">Keranjang Belanja 🛒</h1>
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Lanjut Belanja
+            </button>
+        </div>
+
+        <div id="cartContent">
+            <!-- Content will be loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+        </svg>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html?redirect=cart.html';
+        }
+
+        // Update auth UI
+        const userMenu = document.getElementById('userMenu');
+        const loginBtn = document.getElementById('loginBtn');
+        const userName = document.getElementById('userName');
+        
+        if (isLoggedIn()) {
+            const user = getCurrentUser();
+            if (user) {
+                userMenu.style.display = 'block';
+                loginBtn.style.display = 'none';
+                userName.textContent = user.fullName.split(' ')[0];
+            }
+        }
+
+        // Load cart
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+        });
+
+        function loadCart() {
+            const cart = getCart();
+            const cartContent = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="cart-items">
+                        <div class="empty-cart">
+                            <div class="empty-cart-icon">🛒</div>
+                            <h2 class="empty-cart-title">Keranjang Anda Kosong</h2>
+                            <p class="empty-cart-text">Yuk, mulai belanja dan temukan produk flash sale terbaik!</p>
+                            <button class="shop-btn" onclick="window.location.href='index.html'">
+                                Mulai Belanja
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.flash_price * item.quantity), 0);
+            const originalTotal = cart.reduce((sum, item) => sum + (item.original_price * item.quantity), 0);
+            const savings = originalTotal - subtotal;
+            const shipping = subtotal > 100000 ? 0 : 15000;
+            const total = subtotal + shipping;
+
+            cartContent.innerHTML = `
+                <div class="cart-content">
+                    <div class="cart-items">
+                        ${cart.map(item => `
+                            <div class="cart-item" data-product-id="${item.product_id}">
+                                <img src="${item.image_url}" alt="${item.product_name}" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-brand">${item.brand}</div>
+                                    <h3 class="item-name">${item.product_name}</h3>
+                                    <div class="item-price">
+                                        <span class="current-price">${formatCurrency(item.flash_price)}</span>
+                                        <span class="original-price">${formatCurrency(item.original_price)}</span>
+                                        <span class="discount-badge-small">-${item.discount_percent}%</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <div class="quantity-control">
+                                            <button class="qty-btn-small" onclick="updateQuantity('${item.product_id}', -1)">-</button>
+                                            <span class="qty-display">${item.quantity}</span>
+                                            <button class="qty-btn-small" onclick="updateQuantity('${item.product_id}', 1)">+</button>
+                                        </div>
+                                        <button class="remove-btn" onclick="removeFromCart('${item.product_id}')">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                            Hapus
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="cart-summary">
+                        <h2 class="summary-title">Ringkasan Belanja</h2>
+                        <div class="summary-row">
+                            <span>Subtotal (${cart.length} item)</span>
+                            <span>${formatCurrency(subtotal)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Ongkir</span>
+                            <span>${shipping === 0 ? 'GRATIS' : formatCurrency(shipping)}</span>
+                        </div>
+                        ${savings > 0 ? `
+                            <div class="savings-badge">
+                                🎉 Anda hemat ${formatCurrency(savings)}!
+                            </div>
+                        ` : ''}
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>${formatCurrency(total)}</span>
+                        </div>
+                        ${shipping > 0 ? `
+                            <p style="font-size: 12px; color: var(--color-text-light); margin-top: var(--spacing-sm);">
+                                Belanja ${formatCurrency(100000 - subtotal)} lagi untuk gratis ongkir!
+                            </p>
+                        ` : ''}
+                        <button class="checkout-btn" onclick="proceedToCheckout()">
+                            Lanjut ke Pembayaran
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateQuantity(productId, change) {
+            updateCartQuantity(productId, change);
+            loadCart();
+            showToast(change > 0 ? 'Jumlah ditambah' : 'Jumlah dikurangi');
+        }
+
+        function removeFromCart(productId) {
+            if (confirm('Yakin ingin menghapus produk ini dari keranjang?')) {
+                removeCartItem(productId);
+                loadCart();
+                showToast('Produk dihapus dari keranjang', 'success');
+            }
+        }
+
+        function proceedToCheckout() {
+            window.location.href = 'checkout.html';
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toast.style.background = 'var(--color-danger)';
+            } else {
+                toast.style.background = 'var(--color-success)';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

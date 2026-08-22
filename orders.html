@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Saya - Radiate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="orders-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-btn" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="logo">-Radiate-</div>
+            <div class="nav-actions">
+                <div class="user-menu" id="userMenu">
+                    <button class="user-btn" id="userBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">User</span>
+                    </button>
+                </div>
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L7.17 4H2v2h20V4h-5.17L15 2H9zm0 2l.83 1h4.34L15 4H9zM3 7v12a2 2 0 002 2h14a2 2 0 002-2V7H3z"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="orders-container">
+        <div class="orders-header">
+            <h1 class="orders-title">Pesanan Saya 📦</h1>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterOrders('all')">Semua</button>
+            <button class="filter-tab" onclick="filterOrders('pending')">Menunggu Pembayaran</button>
+            <button class="filter-tab" onclick="filterOrders('processing')">Diproses</button>
+            <button class="filter-tab" onclick="filterOrders('shipped')">Dikirim</button>
+            <button class="filter-tab" onclick="filterOrders('delivered')">Selesai</button>
+            <button class="filter-tab" onclick="filterOrders('cancelled')">Dibatalkan</button>
+        </div>
+
+        <div id="ordersContent"></div>
+    </div>
+
+    <!-- Modal Detail Pesanan -->
+    <div class="order-modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📦 Detail Pesanan</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script src="orders-app.js"></script>
+</body>
+</html>

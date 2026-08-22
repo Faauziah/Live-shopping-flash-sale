@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Seller Control - Radiate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #000;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+        }
+
+        .seller-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            height: 100vh;
+        }
+
+        /* ===== LEFT PANEL: LIVE PREVIEW ===== */
+        .live-preview {
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            background: #000;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .store-info-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF8C42 0%, #FFC837 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .store-details h3 {
+            margin: 0;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .live-badge-large {
+            background: #FF4757;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .live-dot-large {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .preview-video {
+            flex: 1;
+            background: #2a2a2a;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #liveVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        #liveVideo.active {
+            display: block;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            color: #666;
+        }
+
+        .video-placeholder svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder h3 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+
+        .video-placeholder p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .preview-stats {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-pill {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preview-controls {
+            background: #000;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            border-top: 1px solid #333;
+        }
+
+        .control-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .btn-end-live {
+            background: #FF4757;
+            color: white;
+            width: auto;
+            padding: 0 32px;
+            border-radius: 28px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .btn-end-live:hover {
+            background: #FF3838;
+            transform: scale(1.05);
+        }
+
+        .control-btn:not(.btn-end-live) {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        .control-btn:not(.btn-end-live):hover {
+            background: #3a3a3a;
+            transform: scale(1.1);
+        }
+
+        .control-btn.disabled {
+            background: #FF4757;
+            color: white;
+        }
+
+        .control-btn.disabled svg {
+            opacity: 0.7;
+        }
+
+        /* ===== RIGHT PANEL: CONTROLS ===== */
+        .control-panel {
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 2px solid #E8EBF0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .panel-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .panel-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .panel-section {
+            padding: 20px;
+            border-bottom: 1px solid #E8EBF0;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background: #F5F7FA;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Featured Product */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border: 2px solid #E8EBF0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .product-item:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+
+        .product-item.featured {
+            border-color: #FF8C42;
+            background: linear-gradient(135deg, rgba(255, 140, 66, 0.1) 0%, rgba(255, 200, 55, 0.1) 100%);
+        }
+
+        .product-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 16px;
+            color: #667eea;
+        }
+
+        .btn-feature {
+            padding: 6px 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .btn-feature:hover {
+            background: #5568d3;
+        }
+
+        /* Chat Messages */
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-msg {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: #F5F7FA;
+            border-radius: 8px;
+        }
+
+        .chat-msg.system {
+            background: #E3F2FD;
+            border-left: 3px solid #2196F3;
+        }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            flex: 1;
+        }
+
+        .chat-author {
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .chat-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .chat-time {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 14px;
+            border: 2px solid #E8EBF0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .action-text {
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .seller-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+            }
+
+            .control-panel {
+                max-height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="seller-container">
+        <!-- Left Panel: Live Preview -->
+        <div class="live-preview">
+            <div class="preview-header">
+                <div class="store-info-header">
+                    <div class="store-avatar">🏪</div>
+                    <div class="store-details">
+                        <h3 id="storeNameHeader">Nama Toko</h3>
+                    </div>
+                </div>
+                <div class="live-badge-large">
+                    <div class="live-dot-large"></div>
+                    LIVE
+                </div>
+            </div>
+
+            <div class="preview-video">
+                <!-- Video Stream -->
+                <video id="liveVideo" autoplay playsinline muted></video>
+                
+                <!-- Placeholder when camera is off -->
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M23 7l-7 5 7 5V7z"></path>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                    <h3 id="placeholderTitle">Live Streaming Preview</h3>
+                    <p id="placeholderText">Klik tombol kamera untuk memulai</p>
+                </div>
+
+                <div class="preview-stats">
+                    <div class="stat-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                        <span id="viewerCountPreview">0</span>
+                    </div>
+                    <div class="stat-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span id="likeCountPreview">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-controls">
+                <button class="control-btn" id="btnMute" onclick="toggleMute()" title="Mute/Unmute">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="iconMute">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                    </svg>
+                </button>
+                <button class="control-btn" id="btnCamera" onclick="toggleCamera()" title="Camera On/Off">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="iconCamera">
+                        <path d="M23 7l-7 5 7 5V7z"></path>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                </button>
+                <button class="btn-end-live" onclick="endLiveStream()">
+                    AKHIRI LIVE
+                </button>
+                <button class="control-btn" title="Share">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Controls -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2>🎛️ Kontrol Live</h2>
+                <p>Kelola live streaming Anda</p>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="panel-section">
+                <div class="section-title">📊 Statistik Real-Time</div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-value" id="viewerCount">0</div>
+                        <div class="stat-label">Penonton</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="likeCount">0</div>
+                        <div class="stat-label">Likes</div>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-value" id="chatCount">0</div>
+                        <div class="stat-label">Chat</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="saleCount">0</div>
+                        <div class="stat-label">Penjualan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Product Section -->
+            <div class="panel-section">
+                <div class="section-title">🎯 Produk Live</div>
+                <div class="product-list" id="productList">
+                    <p style="color: #666; text-align: center;">Loading produk...</p>
+                </div>
+            </div>
+
+            <!-- Recent Chat -->
+            <div class="panel-section">
+                <div class="section-title">💬 Chat Terbaru</div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-msg system">
+                        <div class="chat-content">
+                            <div class="chat-text">Live streaming dimulai!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="panel-section">
+                <div class="section-title">⚡ Aksi Cepat</div>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="shareStream()">
+                        <div class="action-icon">🔗</div>
+                        <div class="action-text">Share Live</div>
+                    </button>
+                    <button class="action-btn" onclick="viewAnalytics()">
+                        <div class="action-icon">📈</div>
+                        <div class="action-text">Analitik</div>
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='business.html'">
+                        <div class="action-icon">🏪</div>
+                        <div class="action-text">Dashboard</div>
+                    </button>
+                    <button class="action-btn" onclick="showHelp()">
+                        <div class="action-icon">❓</div>
+                        <div class="action-text">Bantuan</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script>
+        // Check business account
+        if (!isLoggedIn() || !isBusinessAccount()) {
+            alert('Akses ditolak! Hanya akun bisnis yang bisa live streaming.');
+            window.location.href = 'business.html';
+        }
+
+        let viewerCount = 0;
+        let likeCount = 0;
+        let chatCount = 0;
+        let saleCount = 0;
+        let liveProducts = [];
+        let featuredProductId = null;
+        
+        // Camera and audio variables
+        let mediaStream = null;
+        let isCameraOn = false;
+        let isAudioOn = true;
+
+        // Initialize
+        async function initLiveSeller() {
+            loadStoreInfo();
+            await loadProducts();
+            startViewerSimulation();
+            startChatSimulation();
+            updateStats();
+            // Request camera permission on load
+            requestCameraPermission();
+        }
+
+        // ===== CAMERA FUNCTIONS =====
+        async function requestCameraPermission() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 },
+                        facingMode: 'user'
+                    },
+                    audio: true
+                });
+                
+                // Got permission, start camera
+                mediaStream = stream;
+                const videoElement = document.getElementById('liveVideo');
+                videoElement.srcObject = stream;
+                videoElement.classList.add('active');
+                
+                // Hide placeholder
+                document.getElementById('videoPlaceholder').style.display = 'none';
+                
+                isCameraOn = true;
+                updateCameraButton();
+                
+                console.log('✅ Kamera berhasil diakses');
+            } catch (error) {
+                console.error('❌ Error accessing camera:', error);
+                handleCameraError(error);
+            }
+        }
+
+        async function toggleCamera() {
+            if (!isCameraOn) {
+                // Turn camera on
+                try {
+                    if (!mediaStream) {
+                        const stream = await navigator.mediaDevices.getUserMedia({
+                            video: {
+                                width: { ideal: 1920 },
+                                height: { ideal: 1080 },
+                                facingMode: 'user'
+                            },
+                            audio: isAudioOn
+                        });
+                        mediaStream = stream;
+                    }
+                    
+                    const videoElement = document.getElementById('liveVideo');
+                    videoElement.srcObject = mediaStream;
+                    videoElement.classList.add('active');
+                    
+                    // Enable video track
+                    const videoTrack = mediaStream.getVideoTracks()[0];
+                    if (videoTrack) {
+                        videoTrack.enabled = true;
+                    }
+                    
+                    // Hide placeholder
+                    document.getElementById('videoPlaceholder').style.display = 'none';
+                    
+                    isCameraOn = true;
+                    updateCameraButton();
+                    
+                    addSystemMessage('📹 Kamera dihidupkan');
+                } catch (error) {
+                    console.error('Error turning camera on:', error);
+                    handleCameraError(error);
+                }
+            } else {
+                // Turn camera off
+                if (mediaStream) {
+                    const videoTrack = mediaStream.getVideoTracks()[0];
+                    if (videoTrack) {
+                        videoTrack.enabled = false;
+                    }
+                }
+                
+                const videoElement = document.getElementById('liveVideo');
+                videoElement.classList.remove('active');
+                
+                // Show placeholder
+                const placeholder = document.getElementById('videoPlaceholder');
+                placeholder.style.display = 'flex';
+                document.getElementById('placeholderTitle').textContent = 'Kamera Dimatikan';
+                document.getElementById('placeholderText').textContent = 'Klik tombol kamera untuk menghidupkan';
+                
+                isCameraOn = false;
+                updateCameraButton();
+                
+                addSystemMessage('📹 Kamera dimatikan');
+            }
+        }
+
+        function toggleMute() {
+            if (!mediaStream) {
+                alert('Tidak ada audio stream aktif');
+                return;
+            }
+            
+            const audioTrack = mediaStream.getAudioTracks()[0];
+            if (audioTrack) {
+                audioTrack.enabled = !audioTrack.enabled;
+                isAudioOn = audioTrack.enabled;
+                updateMuteButton();
+                
+                if (isAudioOn) {
+                    addSystemMessage('🔊 Mikrofon dihidupkan');
+                } else {
+                    addSystemMessage('🔇 Mikrofon dimatikan');
+                }
+            }
+        }
+
+        function updateCameraButton() {
+            const btn = document.getElementById('btnCamera');
+            const icon = document.getElementById('iconCamera');
+            
+            if (isCameraOn) {
+                btn.classList.remove('disabled');
+                btn.title = 'Matikan Kamera';
+            } else {
+                btn.classList.add('disabled');
+                btn.title = 'Hidupkan Kamera';
+                icon.innerHTML = '<path d=\"M1 1l22 22M23 7l-7 5 7 5V7z\"></path><rect x=\"1\" y=\"5\" width=\"15\" height=\"14\" rx=\"2\" ry=\"2\"></rect>';
+            }
+        }
+
+        function updateMuteButton() {
+            const btn = document.getElementById('btnMute');
+            const icon = document.getElementById('iconMute');
+            
+            if (isAudioOn) {
+                btn.classList.remove('disabled');
+                btn.title = 'Mute Mikrofon';
+                icon.innerHTML = '<path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z\"/>';
+            } else {
+                btn.classList.add('disabled');
+                btn.title = 'Unmute Mikrofon';
+                icon.innerHTML = '<path d=\"M3 9v6h4l5 5V4L7 9H3z\"></path><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"2\"></line><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"2\"></line>';
+            }
+        }
+
+        function handleCameraError(error) {
+            let errorMessage = '';
+            
+            if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+                errorMessage = '❌ Akses kamera ditolak!\\n\\nSilakan berikan izin akses kamera di pengaturan browser Anda.';
+            } else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
+                errorMessage = '❌ Kamera tidak ditemukan!\\n\\nPastikan kamera terpasang dan tidak digunakan aplikasi lain.';
+            } else if (error.name === 'NotReadableError' || error.name === 'TrackStartError') {
+                errorMessage = '❌ Kamera sedang digunakan aplikasi lain!\\n\\nTutup aplikasi lain yang menggunakan kamera.';
+            } else {
+                errorMessage = '❌ Gagal mengakses kamera!\\n\\nError: ' + error.message;
+            }
+            
+            document.getElementById('placeholderTitle').textContent = 'Kamera Tidak Tersedia';
+            document.getElementById('placeholderText').textContent = errorMessage.split('\\n\\n')[1] || 'Terjadi kesalahan';
+            
+            alert(errorMessage);
+        }
+
+        function stopAllStreams() {
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => {
+                    track.stop();
+                });
+                mediaStream = null;
+            }
+        }
+
+        function loadStoreInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('storeNameHeader').textContent = user.storeName || 'Nama Toko';
+            }
+        }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('live-shopping-flash-sale-data.json');
+                const data = await response.json();
+                liveProducts = data.filter(p => p.status === 'live').slice(0, 8);
+                displayProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        function displayProducts() {
+            const container = document.getElementById('productList');
+            if (liveProducts.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">Tidak ada produk live</p>';
+                return;
+            }
+
+            container.innerHTML = liveProducts.map((product, index) => `
+                <div class="product-item ${featuredProductId === product.product_id ? 'featured' : ''}" onclick="featureProduct('${product.product_id}')">
+                    <img src="${product.image_url}" alt="${product.product_name}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-name">${product.product_name}</div>
+                        <div class="product-price">${formatCurrency(product.flash_price)}</div>
+                        <button class="btn-feature" onclick="event.stopPropagation(); featureProduct('${product.product_id}')">
+                            ${featuredProductId === product.product_id ? '✓ Ditampilkan' : 'Tampilkan'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function featureProduct(productId) {
+            featuredProductId = productId;
+            displayProducts();
+            
+            const product = liveProducts.find(p => p.product_id === productId);
+            if (product) {
+                addSystemMessage(`Host menampilkan: ${product.product_name}`);
+                // Simulate sale increase
+                saleCount++;
+                updateStats();
+            }
+        }
+
+        function startViewerSimulation() {
+            viewerCount = 50 + Math.floor(Math.random() * 100);
+            updateStats();
+
+            setInterval(() => {
+                const change = Math.floor(Math.random() * 20) - 5;
+                viewerCount = Math.max(10, viewerCount + change);
+                updateStats();
+            }, 5000);
+        }
+
+        function startChatSimulation() {
+            const messages = [
+                { author: 'Budi', text: 'Harganya berapa kak?' },
+                { author: 'Siti', text: 'Wah bagus banget! 😍' },
+                { author: 'Andi', text: 'Ready stok ga?' },
+                { author: 'Rina', text: 'Bisa COD?' },
+                { author: 'Dedi', text: 'Langsung order! 🔥' }
+            ];
+
+            setInterval(() => {
+                const msg = messages[Math.floor(Math.random() * messages.length)];
+                addChatMessage(msg.author, msg.text);
+                chatCount++;
+                
+                // Random likes
+                if (Math.random() < 0.3) {
+                    likeCount += Math.floor(Math.random() * 5) + 1;
+                }
+                
+                updateStats();
+            }, 3000 + Math.random() * 5000);
+        }
+
+        function addChatMessage(author, text) {
+            const container = document.getElementById('chatMessages');
+            const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(author)}&background=667eea&color=fff&size=36`;
+            
+            const msgEl = document.createElement('div');
+            msgEl.className = 'chat-msg';
+            msgEl.innerHTML = `
+                <img src="${avatarUrl}" class="chat-avatar">
+                <div class="chat-content">
+                    <div class="chat-author">${author}</div>
+                    <div class="chat-text">${text}</div>
+                    <div class="chat-time">${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+            `;
+            
+            container.appendChild(msgEl);
+            container.scrollTop = container.scrollHeight;
+
+            // Keep only last 10 messages
+            while (container.children.length > 10) {
+                container.removeChild(container.firstChild);
+            }
+        }
+
+        function addSystemMessage(text) {
+            const container = document.getElementById('chatMessages');
+            
+            const msgEl = document.createElement('div');
+            msgEl.className = 'chat-msg system';
+            msgEl.innerHTML = `
+                <div class="chat-content">
+                    <div class="chat-text">🎯 ${text}</div>
+                </div>
+            `;
+            
+            container.appendChild(msgEl);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updateStats() {
+            document.getElementById('viewerCount').textContent = viewerCount;
+            document.getElementById('viewerCountPreview').textContent = formatCount(viewerCount);
+            document.getElementById('likeCount').textContent = likeCount;
+            document.getElementById('likeCountPreview').textContent = formatCount(likeCount);
+            document.getElementById('chatCount').textContent = chatCount;
+            document.getElementById('saleCount').textContent = saleCount;
+        }
+
+        function endLiveStream() {
+            if (confirm('Akhiri live streaming sekarang?')) {
+                // Stop camera and audio
+                stopAllStreams();
+                
+                // Stop live in database
+                stopLiveStreaming();
+                
+                alert(`Live streaming berakhir!\n\nStatistik:\n• ${viewerCount} penonton\n• ${likeCount} likes\n• ${chatCount} chat\n• ${saleCount} penjualan`);
+                
+                window.location.href = 'business.html';
+            }
+        }
+
+        function shareStream() {
+            const url = window.location.origin + '/live.html';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Live Shopping',
+                    text: 'Ayo nonton live shopping sekarang!',
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url);
+                alert('Link live shopping disalin ke clipboard!');
+            }
+        }
+
+        function viewAnalytics() {
+            alert('Fitur analitik segera hadir!');
+        }
+
+        function showHelp() {
+            alert('Tips Live Streaming:\n\n1. Pastikan koneksi internet stabil\n2. Tampilkan produk secara berkala\n3. Balas chat dari penonton\n4. Berikan promo spesial untuk live\n5. Interaksi yang ramah dan menarik');
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatCount(count) {
+            if (count >= 1000) return (count / 1000).toFixed(1) + 'K';
+            return count.toString();
+        }
+
+        // Initialize on load
+        initLiveSeller();
+        
+        // Cleanup when leaving page
+        window.addEventListener('beforeunload', function(e) {
+            stopAllStreams();
+        });
+    </script>
+</body>
+</html>

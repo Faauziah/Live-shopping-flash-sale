@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Berhasil - Radiate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .success-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--color-accent-orange) 0%, var(--color-accent-yellow) 100%);
+        }
+
+        .success-card {
+            background: var(--color-secondary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            width: 100%;
+            padding: var(--spacing-xxl);
+            text-align: center;
+        }
+
+        .success-animation {
+            font-size: 100px;
+            margin-bottom: var(--spacing-lg);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--color-success);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .success-subtitle {
+            font-size: 18px;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .order-info-box {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-xl) 0;
+            text-align: left;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 700;
+        }
+
+        .order-total {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            color: var(--color-primary);
+        }
+
+        .success-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .payment-instructions {
+            background: #FFF9E6;
+            border: 2px solid var(--color-accent-yellow);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            text-align: left;
+        }
+
+        .instruction-title {
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .instruction-text {
+            font-size: 14px;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .success-actions {
+                flex-direction: column;
+            }
+
+            .success-animation {
+                font-size: 80px;
+            }
+
+            .success-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-animation">🎉</div>
+            <h1 class="success-title">Pesanan Berhasil Dibuat!</h1>
+            <p class="success-subtitle">Terima kasih telah berbelanja di Radiate</p>
+
+            <div class="order-info-box" id="orderInfoBox">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <div class="payment-instructions" id="paymentInstructions">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <div class="success-actions">
+                <button class="action-btn btn-primary" onclick="window.location.href='orders.html'">
+                    Lihat Pesanan Saya
+                </button>
+                <button class="action-btn btn-secondary" onclick="window.location.href='index.html'">
+                    Lanjut Belanja
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script>
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+
+        if (!orderId || !isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        // Load order details
+        const order = getOrderById(orderId);
+
+        if (!order) {
+            window.location.href = 'index.html';
+        }
+
+        // Display order information
+        const orderInfoBox = document.getElementById('orderInfoBox');
+        orderInfoBox.innerHTML = `
+            <div class="info-row">
+                <span class="info-label">Nomor Pesanan</span>
+                <span class="info-value">#${order.orderId}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Tanggal Pesanan</span>
+                <span class="info-value">${formatOrderDate(order.createdAt)}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Jumlah Item</span>
+                <span class="info-value">${order.items.length} Produk</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Status</span>
+                <span class="info-value" style="color: ${getOrderStatusColor(order.status)}">
+                    ${getOrderStatusText(order.status)}
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Total Pembayaran</span>
+                <span class="info-value order-total">${formatCurrency(order.total)}</span>
+            </div>
+        `;
+
+        // Display payment instructions based on payment method
+        const paymentInstructions = document.getElementById('paymentInstructions');
+        const paymentMethods = getPaymentMethods();
+        const selectedMethod = paymentMethods.find(m => m.id === order.paymentMethod);
+
+        let instructionHTML = `
+            <div class="instruction-title">
+                ${selectedMethod ? selectedMethod.icon : '💳'}
+                Instruksi Pembayaran
+            </div>
+            <div class="instruction-text">
+        `;
+
+        if (order.paymentMethod === 'bank_transfer') {
+            instructionHTML += `
+                <p><strong>1. Transfer ke salah satu rekening berikut:</strong></p>
+                <ul style="margin: 8px 0; padding-left: 20px;">
+                    <li>BCA: 1234567890 a.n. PT Radiate Indonesia</li>
+                    <li>Mandiri: 9876543210 a.n. PT Radiate Indonesia</li>
+                    <li>BNI: 5555666677 a.n. PT Radiate Indonesia</li>
+                </ul>
+                <p><strong>2. Total Transfer:</strong> ${formatCurrency(order.total)}</p>
+                <p><strong>3. Konfirmasi pembayaran melalui menu Pesanan Saya</strong></p>
+                <p style="margin-top: 8px;">⚠️ Mohon selesaikan pembayaran dalam 24 jam</p>
+            `;
+        } else if (order.paymentMethod === 'cod') {
+            instructionHTML += `
+                <p><strong>Pembayaran COD (Cash on Delivery)</strong></p>
+                <p>Anda dapat membayar pesanan saat barang diterima.</p>
+                <p>Total yang harus dibayar: <strong>${formatCurrency(order.total)}</strong></p>
+                <p style="margin-top: 8px;">💡 Siapkan uang pas untuk mempermudah transaksi</p>
+            `;
+        } else {
+            instructionHTML += `
+                <p><strong>Pembayaran via ${selectedMethod ? selectedMethod.name : 'E-Wallet'}</strong></p>
+                <p>Silakan buka aplikasi ${selectedMethod ? selectedMethod.name : 'E-Wallet'} Anda dan lakukan pembayaran sebesar:</p>
+                <p style="font-size: 18px; font-weight: 700; margin: 8px 0;">${formatCurrency(order.total)}</p>
+                <p>⚠️ Mohon selesaikan pembayaran dalam 24 jam</p>
+            `;
+        }
+
+        instructionHTML += `
+            </div>
+        `;
+
+        paymentInstructions.innerHTML = instructionHTML;
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Confetti animation
+        setTimeout(() => {
+            createConfetti();
+        }, 500);
+
+        function createConfetti() {
+            const colors = ['#FF8C42', '#FFD93D', '#4CAF50', '#2196F3', '#9C27B0'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '1';
+                confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                confetti.style.transition = 'all 2s ease-out';
+                confetti.style.zIndex = '9999';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.style.top = window.innerHeight + 'px';
+                    confetti.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 2100);
+            }
+        }
+    </script>
+</body>
+</html>
