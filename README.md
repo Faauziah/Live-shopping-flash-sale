@@ -161,6 +161,19 @@ Dokumentasi utama project:
 | `erd/order-erd.png` | ERD order-service |
 | `erd/live-erd.png` | ERD live-service |
 
+## Artefak Kontrak API
+
+| Dokumen | Keterangan |
+|---|---|
+| `openapi.yaml` | Kontrak API v1 untuk lapisan Microservices |
+| `openapi-final/openapi.yaml` | Kontrak API v2 yang dibekukan (hanya perubahan aditif) |
+| `docs/context-map.md` | Context map antar service dalam Mermaid |
+| `docs/mobile-contract-checklist.md` | Checklist Lapisan 3 agar mobile patuh kontrak beku |
+| `docs/adr/ADR-001-pagination-page-limit.md` | ADR paginasi `page` dan `limit` |
+| `docs/adr/ADR-003-database-per-service.md` | ADR database per service |
+| `docs/adr/ADR-007-freeze-openapi-v2.md` | ADR pembekuan kontrak v2 |
+| `AI-LOG.md` | Catatan saran AI yang ditolak beserta alasan |
+
 ---
 
 ## Catatan
