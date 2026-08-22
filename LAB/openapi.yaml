@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info:
+  title: API Live Shopping & Flash Sale
+  version: 0.1.0
+  description: Kontrak API resmi lapisan Microservices e-commerce live shopping.
+servers:
+  - url: http://localhost:3001
+    description: Catalog Service
+paths:
+  /health:
+    get:
+      summary: Cek status kesehatan layanan
+      responses:
+        "200":
+          description: Layanan sehat
+
+  /products:
+    get:
+      summary: Ambil daftar produk flash sale (Catalog Service)
+      responses:
+        "200":
+          description: Daftar produk berhasil diambil
+
+  /stock/reserve:
+    post:
+      summary: Reservasi/potong stok sementara [ENDPOINT KRITIS - REBUTAN]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_id:
+                  type: integer
+                quantity:
+                  type: integer
+      responses:
+        "200":
+          description: Stok berhasil dikunci sementara
+        "400":
+          description: Stok habis / overselling tercegah
+
+  /orders:
+    post:
+      summary: Buat pesanan baru (Order Service)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                product_id:
+                  type: integer
+      responses:
+        "201":
+          description: Pesanan berhasil dibuat
