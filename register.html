@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Radiate Live Shopping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--color-accent-orange) 0%, var(--color-accent-yellow) 100%);
+        }
+
+        .auth-card {
+            background: var(--color-secondary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 480px;
+            padding: var(--spacing-xxl);
+        }
+
+        .auth-logo {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-primary);
+        }
+
+        .auth-title {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid #E0E0E0;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-input.error {
+            border-color: var(--color-danger);
+        }
+
+        .error-message {
+            color: var(--color-danger);
+            font-size: 14px;
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-light);
+            padding: var(--spacing-xs);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: var(--spacing-lg);
+            transition: transform 0.2s;
+        }
+
+        .auth-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+            color: var(--color-text-light);
+            position: relative;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #E0E0E0;
+        }
+
+        .auth-divider::before {
+            left: 0;
+        }
+
+        .auth-divider::after {
+            right: 0;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            color: var(--color-text-light);
+        }
+
+        .auth-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .password-strength {
+            margin-top: var(--spacing-xs);
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+
+        .strength-fill.weak {
+            width: 33%;
+            background: var(--color-danger);
+        }
+
+        .strength-fill.medium {
+            width: 66%;
+            background: var(--color-accent-yellow);
+        }
+
+        .strength-fill.strong {
+            width: 100%;
+            background: var(--color-success);
+        }
+
+        .strength-text {
+            font-size: 12px;
+            margin-top: var(--spacing-xs);
+            color: var(--color-text-light);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 4px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">-Radiate-</div>
+            <h1 class="auth-title">Daftar Akun Baru</h1>
+            <p class="auth-subtitle">Bergabunglah dan nikmati flash sale terbaik!</p>
+
+            <form id="registerForm">
+                <!-- Account Type Selection -->
+                <div class="form-group">
+                    <label class="form-label">Tipe Akun</label>
+                    <div style="display: flex; gap: 16px; margin-top: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; padding: 12px; border: 2px solid #E0E0E0; border-radius: 8px; transition: all 0.3s;" id="personalLabel">
+                            <input type="radio" name="accountType" value="personal" checked id="personalType" style="width: 20px; height: 20px; cursor: pointer;">
+                            <div>
+                                <div style="font-weight: 600;">👤 Personal</div>
+                                <div style="font-size: 12px; color: #666;">Untuk belanja</div>
+                            </div>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; padding: 12px; border: 2px solid #E0E0E0; border-radius: 8px; transition: all 0.3s;" id="businessLabel">
+                            <input type="radio" name="accountType" value="business" id="businessType" style="width: 20px; height: 20px; cursor: pointer;">
+                            <div>
+                                <div style="font-weight: 600;">🏪 Bisnis</div>
+                                <div style="font-size: 12px; color: #666;">Untuk jualan</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Store Name (for business accounts) -->
+                <div class="form-group" id="storeNameGroup" style="display: none;">
+                    <label class="form-label" for="storeName">Nama Toko</label>
+                    <input type="text" id="storeName" class="form-input" placeholder="Contoh: Toko Radiate">
+                    <div class="error-message" id="storeError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="fullName">Nama Lengkap</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Masukkan nama lengkap" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="nama@email.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Nomor Telepon</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="08xxxxxxxxxx" required>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="password" class="form-input" placeholder="Minimal 8 karakter" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePassword('password')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Konfirmasi Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="confirmPassword" class="form-input" placeholder="Ketik ulang password" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePassword('confirmPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="error-message" id="confirmError"></div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Saya menyetujui <a href="#" class="auth-link">Syarat & Ketentuan</a> dan <a href="#" class="auth-link">Kebijakan Privasi</a></label>
+                </div>
+
+                <button type="submit" class="auth-btn" id="registerBtn">Daftar Sekarang</button>
+            </form>
+
+            <div class="auth-footer">
+                Sudah punya akun? <a href="login.html" class="auth-link">Masuk di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+        </svg>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Account type toggle
+        const personalType = document.getElementById('personalType');
+        const businessType = document.getElementById('businessType');
+        const storeNameGroup = document.getElementById('storeNameGroup');
+        const personalLabel = document.getElementById('personalLabel');
+        const businessLabel = document.getElementById('businessLabel');
+
+        personalType.addEventListener('change', function() {
+            if (this.checked) {
+                storeNameGroup.style.display = 'none';
+                document.getElementById('storeName').required = false;
+                personalLabel.style.borderColor = 'var(--color-primary)';
+                personalLabel.style.background = 'rgba(102, 126, 234, 0.1)';
+                businessLabel.style.borderColor = '#E0E0E0';
+                businessLabel.style.background = 'transparent';
+            }
+        });
+
+        businessType.addEventListener('change', function() {
+            if (this.checked) {
+                storeNameGroup.style.display = 'block';
+                document.getElementById('storeName').required = true;
+                businessLabel.style.borderColor = 'var(--color-primary)';
+                businessLabel.style.background = 'rgba(102, 126, 234, 0.1)';
+                personalLabel.style.borderColor = '#E0E0E0';
+                personalLabel.style.background = 'transparent';
+            }
+        });
+
+        // Initialize default styling
+        personalLabel.style.borderColor = 'var(--color-primary)';
+        personalLabel.style.background = 'rgba(102, 126, 234, 0.1)';
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+            
+            strengthFill.className = 'strength-fill';
+            
+            if (password.length === 0) {
+                strengthText.textContent = '';
+            } else if (strength <= 1) {
+                strengthFill.classList.add('weak');
+                strengthText.textContent = 'Password lemah';
+            } else if (strength <= 3) {
+                strengthFill.classList.add('medium');
+                strengthText.textContent = 'Password sedang';
+            } else {
+                strengthFill.classList.add('strong');
+                strengthText.textContent = 'Password kuat';
+            }
+        });
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const accountType = document.querySelector('input[name="accountType"]:checked').value;
+            const storeName = accountType === 'business' ? document.getElementById('storeName').value.trim() : '';
+            
+            let hasError = false;
+            
+            // Validation
+            if (fullName.length < 3) {
+                showError('fullName', 'nameError', 'Nama harus minimal 3 karakter');
+                hasError = true;
+            }
+
+            if (accountType === 'business' && storeName.length < 3) {
+                showError('storeName', 'storeError', 'Nama toko harus minimal 3 karakter');
+                hasError = true;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError('email', 'emailError', 'Format email tidak valid');
+                hasError = true;
+            }
+            
+            if (!isValidPhone(phone)) {
+                showError('phone', 'phoneError', 'Nomor telepon tidak valid');
+                hasError = true;
+            }
+            
+            if (password.length < 8) {
+                showError('password', 'passwordError', 'Password minimal 8 karakter');
+                hasError = true;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('confirmPassword', 'confirmError', 'Password tidak cocok');
+                hasError = true;
+            }
+            
+            if (!terms) {
+                showToast('Anda harus menyetujui syarat dan ketentuan', 'error');
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            // Register user
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Mendaftar...';
+            
+            const result = await register(fullName, email, phone, password, accountType, storeName);
+            
+            if (result.success) {
+                const accountTypeText = accountType === 'business' ? 'Akun bisnis' : 'Akun';
+                showToast(`${accountTypeText} berhasil dibuat! Mengalihkan ke halaman login...`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                showToast(result.message, 'error');
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Daftar Sekarang';
+            }
+        });
+
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('error');
+            const errorEl = document.getElementById(errorId);
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidPhone(phone) {
+            return /^(\+62|62|0)[0-9]{9,12}$/.test(phone);
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toast.style.background = 'var(--color-danger)';
+            } else {
+                toast.style.background = 'var(--color-success)';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

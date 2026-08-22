@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bisnis - Radiate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="business-styles.css">
+</head>
+<body class="business-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">-Radiate-</div>
+            <div class="nav-actions">
+                <button class="user-btn" id="userBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span id="userName">User</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Business Dashboard Container -->
+    <div class="business-container">
+        <!-- Sidebar -->
+        <aside class="business-sidebar">
+            <div class="sidebar-header">
+                <div class="store-info">
+                    <div class="store-icon">🏪</div>
+                    <div>
+                        <div class="store-name" id="storeName">Nama Toko</div>
+                        <div class="store-status">
+                            <span class="status-badge" id="liveStatus">Offline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#products" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    Produk Saya
+                </a>
+                <a href="#orders" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
+                    </svg>
+                    Pesanan
+                </a>
+                <a href="#analytics" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                    </svg>
+                    Analitik
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.196-14.196l-4.243 4.243m0 5.656l4.243 4.243M23 12h-6m-6 0H1m14.196 5.196l-4.243-4.243m0-5.656l4.243-4.243"></path>
+                    </svg>
+                    Pengaturan
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="business-main">
+            <!-- Live Controls -->
+            <div class="live-controls">
+                <button class="btn-go-live" id="btnGoLive" onclick="goLive()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <span>MULAI LIVE</span>
+                </button>
+                <button class="btn-stop-live" id="btnStopLive" onclick="stopLive()" style="display: none;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="6" width="12" height="12"></rect>
+                    </svg>
+                    <span>AKHIRI LIVE</span>
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Penjualan</div>
+                        <div class="stat-value" id="totalSales">Rp 0</div>
+                        <div class="stat-change positive">+0% dari bulan lalu</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Pesanan</div>
+                        <div class="stat-value" id="totalOrders">0</div>
+                        <div class="stat-change positive">+0 pesanan baru</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Produk</div>
+                        <div class="stat-value" id="totalProducts">0</div>
+                        <div class="stat-change">Total produk aktif</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Followers</div>
+                        <div class="stat-value" id="totalFollowers">0</div>
+                        <div class="stat-change">Total pengikut toko</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section">
+                <h2 class="section-title">🚀 Aksi Cepat</h2>
+                <div class="quick-actions">
+                    <button class="action-card" onclick="goLive()">
+                        <div class="action-icon">🔴</div>
+                        <div class="action-title">Live Streaming</div>
+                        <div class="action-desc">Mulai jualan live sekarang</div>
+                    </button>
+                    <button class="action-card" onclick="openAddProductModal()">
+                        <div class="action-icon">📦</div>
+                        <div class="action-title">Tambah Produk</div>
+                        <div class="action-desc">Upload produk baru</div>
+                    </button>
+                    <button class="action-card" onclick="window.location.href='orders.html'">
+                        <div class="action-icon">📋</div>
+                        <div class="action-title">Lihat Pesanan</div>
+                        <div class="action-desc">Kelola pesanan masuk</div>
+                    </button>
+                    <button class="action-card" onclick="alert('Fitur promosi segera hadir!')">
+                        <div class="action-icon">📢</div>
+                        <div class="action-title">Buat Promosi</div>
+                        <div class="action-desc">Flash sale & diskon</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- My Products Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📦 Produk Saya</h2>
+                    <button class="btn-secondary" onclick="openAddProductModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Tambah Produk
+                    </button>
+                </div>
+                <div class="products-grid" id="myProductsGrid">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        </svg>
+                        <p>Belum ada produk</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Followers Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">👥 Followers Toko</h2>
+                    <button class="btn-link" onclick="showAllFollowers()">Lihat Semua</button>
+                </div>
+                <div class="followers-list" id="followersList">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                        <p>Belum ada followers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📦 Pesanan Terbaru</h2>
+                    <button class="btn-link" onclick="window.location.href='orders.html'">Lihat Semua</button>
+                </div>
+                <div class="orders-table">
+                    <div class="table-header">
+                        <div>Order ID</div>
+                        <div>Pelanggan</div>
+                        <div>Total</div>
+                        <div>Status</div>
+                        <div>Aksi</div>
+                    </div>
+                    <div class="table-body" id="ordersTableBody">
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 2L7.17 4H2v2h20V4h-5.17L15 2H9zm0 2l.83 1h4.34L15 4H9zM3 7v12a2 2 0 002 2h14a2 2 0 002-2V7H3z"/>
+                            </svg>
+                            <p>Belum ada pesanan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="section">
+                <h2 class="section-title">📊 Aktivitas Terbaru</h2>
+                <div class="activities-list" id="activitiesList">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p>Belum ada aktivitas</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📦 Tambah Produk Baru</h2>
+                <button class="modal-close" onclick="closeAddProductModal()">&times;</button>
+            </div>
+            <form id="addProductForm" onsubmit="submitAddProduct(event)">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="productName">Nama Produk *</label>
+                        <input type="text" id="productName" required placeholder="Contoh: Kaos Oversize Premium">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productBrand">Brand *</label>
+                        <input type="text" id="productBrand" required placeholder="Contoh: Nike, Adidas">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Kategori *</label>
+                        <select id="productCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Olahraga">Olahraga</option>
+                            <option value="Makanan">Makanan</option>
+                            <option value="RumahTangga">Rumah Tangga</option>
+                            <option value="IbuAnak">Ibu & Anak</option>
+                            <option value="Aksesoris">Aksesoris</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="originalPrice">Harga Asli (Rp) *</label>
+                        <input type="number" id="originalPrice" required min="0" placeholder="100000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="discountPercent">Diskon (%) *</label>
+                        <input type="number" id="discountPercent" required min="0" max="99" value="0" placeholder="20">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="flashPrice">Harga Promo (Rp)</label>
+                        <input type="number" id="flashPrice" readonly placeholder="Auto calculated">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stockTotal">Stok Total *</label>
+                        <input type="number" id="stockTotal" required min="1" placeholder="50">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productImage">URL Gambar *</label>
+                        <input type="url" id="productImage" required placeholder="https://example.com/image.jpg">
+                        <small>Atau gunakan Unsplash: https://images.unsplash.com/photo-...</small>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="productDescription">Deskripsi</label>
+                        <textarea id="productDescription" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isFlashSale">
+                            <span>🔥 Jadikan Flash Sale</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flash-sale-options" id="flashSaleOptions" style="display: none;">
+                        <div class="form-group">
+                            <label for="flashStartTime">Waktu Mulai</label>
+                            <input type="datetime-local" id="flashStartTime">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="flashEndTime">Waktu Berakhir</label>
+                            <input type="datetime-local" id="flashEndTime">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeAddProductModal()">Batal</button>
+                    <button type="submit" class="btn-submit">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Simpan Produk
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Produk</h2>
+                <button class="modal-close" onclick="closeEditProductModal()">&times;</button>
+            </div>
+            <form id="editProductForm" onsubmit="submitEditProduct(event)">
+                <input type="hidden" id="editProductId">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="editProductName">Nama Produk *</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductBrand">Brand *</label>
+                        <input type="text" id="editProductBrand" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductCategory">Kategori *</label>
+                        <select id="editProductCategory" required>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Olahraga">Olahraga</option>
+                            <option value="Makanan">Makanan</option>
+                            <option value="RumahTangga">Rumah Tangga</option>
+                            <option value="IbuAnak">Ibu & Anak</option>
+                            <option value="Aksesoris">Aksesoris</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editOriginalPrice">Harga Asli (Rp) *</label>
+                        <input type="number" id="editOriginalPrice" required min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDiscountPercent">Diskon (%) *</label>
+                        <input type="number" id="editDiscountPercent" required min="0" max="99">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editStockRemaining">Stok Tersisa *</label>
+                        <input type="number" id="editStockRemaining" required min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductStatus">Status</label>
+                        <select id="editProductStatus" required>
+                            <option value="live">🔴 Live</option>
+                            <option value="scheduled">⏰ Terjadwal</option>
+                            <option value="ended">✅ Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeEditProductModal()">Batal</button>
+                    <button type="submit" class="btn-submit">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script src="business-app.js"></script>
+</body>
+</html>

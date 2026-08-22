@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>-Radiate- Live Shopping Flash Sale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="logo">-Radiate-</div>
+            <div class="nav-actions">
+                <!-- User Menu (shown when logged in) -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-btn" id="userBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">User</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dropdown-name" id="dropdownName">User</div>
+                            <div class="dropdown-email" id="dropdownEmail">user@email.com</div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" onclick="window.location.href='profile.html'">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profil Saya
+                        </button>
+                        <button class="dropdown-item" onclick="window.location.href='orders.html'">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            Pesanan Saya
+                        </button>
+                        <button class="dropdown-item" onclick="logout()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Login Button (shown when not logged in) -->
+                <a href="login.html" class="login-btn" id="loginBtn" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Masuk
+                </a>
+                
+                <button class="cart-btn" id="cartBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L7.17 4H2v2h20V4h-5.17L15 2H9zm0 2l.83 1h4.34L15 4H9zM3 7v12a2 2 0 002 2h14a2 2 0 002-2V7H3z"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Banner -->
+    <section class="live-banner" onclick="window.location.href='live.html'" style="cursor: pointer;">
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span class="live-text">LIVE</span>
+        </div>
+        <div class="viewers-count">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            <span id="totalViewers">80.8K</span> menonton
+        </div>
+        <div style="font-size: 13px; margin-top: 4px; opacity: 0.9;">🔥 Flash Sale Spesial Sedang Berlangsung! Klik untuk nonton</div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="filter-container">
+            <button class="filter-pill active" data-category="All">All</button>
+            <button class="filter-pill" data-category="Beauty">Beauty</button>
+            <button class="filter-pill" data-category="Fashion">Fashion</button>
+            <button class="filter-pill" data-category="Elektronik">Elektronik</button>
+            <button class="filter-pill" data-category="Olahraga">Olahraga</button>
+            <button class="filter-pill" data-category="Makanan">Makanan</button>
+            <button class="filter-pill" data-category="RumahTangga">Rumah Tangga</button>
+            <button class="filter-pill" data-category="IbuAnak">Ibu & Anak</button>
+            <button class="filter-pill" data-category="Aksesoris">Aksesoris</button>
+        </div>
+    </section>
+
+    <!-- Status Filter -->
+    <section class="status-filter">
+        <button class="status-btn active" data-status="all">Semua</button>
+        <button class="status-btn" data-status="live">Live Now</button>
+        <button class="status-btn" data-status="scheduled">Akan Datang</button>
+        <button class="status-btn" data-status="ended">Berakhir</button>
+    </section>
+
+    <!-- Products Grid -->
+    <main class="products-section">
+        <div class="container">
+            <h2 class="section-title">Flash Sale Hari Ini 🔥</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="" class="modal-image">
+                    <button class="favorite-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-info">
+                    <div class="brand-name" id="modalBrand"></div>
+                    <h3 class="product-name-modal" id="modalProductName"></h3>
+                    
+                    <div class="price-section">
+                        <div class="flash-price-large" id="modalFlashPrice"></div>
+                        <div class="price-details">
+                            <span class="original-price-strike" id="modalOriginalPrice"></span>
+                            <span class="discount-badge" id="modalDiscount"></span>
+                        </div>
+                    </div>
+
+                    <div class="stock-info">
+                        <div class="stock-bar">
+                            <div class="stock-fill" id="modalStockFill"></div>
+                        </div>
+                        <div class="stock-text">
+                            <span id="modalStockSold">0</span> Terjual | 
+                            <span id="modalStockRemaining">0</span> Tersisa
+                        </div>
+                    </div>
+
+                    <div class="timer-section" id="modalTimer">
+                        <div class="timer-label">Berakhir dalam:</div>
+                        <div class="countdown" id="modalCountdown">
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="modalHours">00</span>
+                                <span class="countdown-label">Jam</span>
+                            </div>
+                            <span class="countdown-separator">:</span>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="modalMinutes">00</span>
+                                <span class="countdown-label">Menit</span>
+                            </div>
+                            <span class="countdown-separator">:</span>
+                            <div class="countdown-item">
+                                <span class="countdown-value" id="modalSeconds">00</span>
+                                <span class="countdown-label">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="size-selector" id="modalSizeSelector" style="display: none;">
+                        <div class="size-label">Pilih Ukuran:</div>
+                        <div class="size-options">
+                            <button class="size-btn">S</button>
+                            <button class="size-btn">M</button>
+                            <button class="size-btn active">L</button>
+                            <button class="size-btn">XL</button>
+                            <button class="size-btn">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <button class="qty-btn" id="qtyMinus">-</button>
+                        <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="10">
+                        <button class="qty-btn" id="qtyPlus">+</button>
+                    </div>
+
+                    <button class="add-to-cart-btn" id="addToCartBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                        </svg>
+                        Tambah ke Keranjang
+                    </button>
+
+                    <div class="viewers-info">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                        <span id="modalViewers">0</span> orang sedang melihat produk ini
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+        </svg>
+        <span id="toastMessage">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="order.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
