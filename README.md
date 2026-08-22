@@ -165,6 +165,8 @@ Dokumentasi utama project:
 
 | Dokumen | Keterangan |
 |---|---|
+| `docker-compose.yml` | Menjalankan mock API gateway dari kontrak `openapi.yaml` di port 8080 |
+| `docs/load-test-endpoints.md` | Daftar endpoint kritis sasaran uji beban lapisan berikutnya |
 | `openapi.yaml` | Kontrak API v1 untuk lapisan Microservices |
 | `openapi-final/openapi.yaml` | Kontrak API v2 yang dibekukan (hanya perubahan aditif) |
 | `docs/context-map.md` | Context map antar service dalam Mermaid |
