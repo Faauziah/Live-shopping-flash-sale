@@ -1,0 +1,12 @@
+.git
+.gitignore
+LAB
+README.md
+AI-LOG.md
+CARA-*.md
+WEB-APP-README.md
+architecture.md
+docs
+erd
+*.backup
+services/*/node_modules
